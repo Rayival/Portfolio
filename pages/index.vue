@@ -631,18 +631,22 @@ const isAvaToggled = ref(false)
 
 // ── SEO / Head ────────────────────────────────────────────────────────
 useHead({
-  title: 'VALDES — Rayival Dede Saputra | Junior Web Developer',
+  title: 'Rayival Dede Saputra | Junior Web Developer',
+  link: [
+    { rel: 'icon', type: 'image/png', href: '/ava-valdes.png' },
+    { rel: 'apple-touch-icon', href: '/ava-valdes.png' }
+  ],
   meta: [
     { name: 'description', content: 'Rayival Dede Saputra (VALDES) — Junior Web Developer & Tech Enthusiast specializing in Vue, Nuxt, Laravel, and creative development. Open for collaboration.' },
     { property: 'og:title',       content: 'VALDES — Rayival Dede Saputra | Junior Web Developer' },
     { property: 'og:description', content: 'Portfolio of Rayival Dede Saputra — Web Developer, Tech Enthusiast, and Content Creator.' },
     { property: 'og:type',        content: 'website' },
     { property: 'og:url',         content: 'https://rayival.vercel.app' },
-    { property: 'og:image',       content: 'https://rayival.vercel.app/og-image.jpg' },
+    { property: 'og:image',       content: 'https://rayival.vercel.app/ava-valdes.png' },
     { name: 'twitter:card',        content: 'summary_large_image' },
     { name: 'twitter:title',       content: 'VALDES — Rayival Dede Saputra | Junior Web Developer' },
     { name: 'twitter:description', content: 'Junior Web Developer & Tech Enthusiast building modern digital experiences.' },
-    { name: 'twitter:image',       content: 'https://rayival.vercel.app/og-image.png' },
+    { name: 'twitter:image',       content: 'https://rayival.vercel.app/ava-valdes.png' },
   ],
   script: [{
     type: 'application/ld+json',
@@ -652,7 +656,7 @@ useHead({
       "name": "Rayival Dede Saputra",
       "alternateName": "VALDES",
       "url": "https://rayival.vercel.app",
-      "image": "https://rayival.vercel.app/og-image.png",
+      "image": "https://rayival.vercel.app/ava-valdes.png",
       "jobTitle": ["Junior Web Developer", "Tech Enthusiast", "Content Creator"],
       "description": "Mahasiswa Teknik Informatika, spesialis Vue/Nuxt/Laravel dan Roblox Developer.",
       "affiliation": { "@type": "Organization", "name": "Universitas Perjuangan Tasikmalaya" },

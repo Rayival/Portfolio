@@ -99,7 +99,7 @@ const isMobileMenuOpen = ref(false)
 const navItems = [
   { name: 'About', path: '#about' },
   { name: 'Projects', path: '#projects' },
-  { name: 'Content', path: '#content' }, // Ditambahkan link ke Content
+  { name: 'Content', path: '#content' }, 
   { name: 'Certifications', path: '#certifications' },
   { name: 'Contact', path: '#contact' }
 ]
