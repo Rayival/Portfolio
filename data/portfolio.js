@@ -14,7 +14,7 @@ export const profile = {
 
 export const heroStats = [
   { label: 'Shipped Projects', target: 8, suffix: '+' },
-  { label: 'Years Coding', target: 4, suffix: '+' },
+  { label: 'Years Coding', target: 5, suffix: '+' },
   { label: 'Certifications', target: 12, suffix: '' },
 ]
 
