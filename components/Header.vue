@@ -1,73 +1,78 @@
-<!-- Header.vue -->
+<!-- components/Header.vue -->
 <template>
-  <header class="fixed top-0 left-0 right-0 z-50 bg-zinc-950/80 backdrop-blur-md border-b border-zinc-800/80">
-    <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+  <header
+    class="fixed top-0 left-0 right-0 z-50 transition-all duration-300"
+    :class="
+      isScrolled
+        ? 'bg-white/90 backdrop-blur-md border-b border-slate-200/80 shadow-sm'
+        : 'bg-white/75 backdrop-blur-sm border-b border-slate-200/50'
+    "
+  >
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
       
-      <!-- Logo / Identity -->
-      <div class="flex items-center gap-4">
-        <a href="#" class="flex items-center gap-2 group">
-          <span class="font-display font-semibold text-lg tracking-tight text-zinc-100 group-hover:text-white transition-colors">
-            Valdes
-          </span>
-          <span class="font-mono text-xs text-zinc-600">/</span>
-          <span class="font-mono text-xs text-zinc-400 group-hover:text-zinc-200 transition-colors hidden sm:inline">
-            Rayival
-          </span>
-        </a>
-
-        <div class="hidden md:flex items-center gap-2 pl-4 border-l border-zinc-800">
-          <span class="relative flex h-2 w-2">
-            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-            <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-          </span>
-          <span class="font-mono text-[10px] text-zinc-400 uppercase tracking-wider">// READY TO WORK</span>
-        </div>
-      </div>
-
-      <!-- Navigation Links (Desktop) -->
-      <nav class="hidden md:flex items-center gap-1 p-1 bg-zinc-900/60 border border-zinc-800 rounded-lg">
-        <a 
-          v-for="item in navItems" 
-          :key="item.path"
-          :href="item.path"
-          class="px-3.5 py-1.5 font-mono text-xs rounded transition-all text-zinc-400 hover:text-zinc-100 hover:bg-zinc-800/60"
-        >
-          {{ item.name }}
-        </a>
-      </nav>
-
-      <!-- Action Button & User Info -->
-      <div class="flex items-center gap-3">
-        <a 
-          href="#contact"
-          class="hidden sm:inline-flex items-center justify-center px-4 py-1.5 bg-zinc-100 hover:bg-white text-zinc-950 font-mono text-xs uppercase font-semibold tracking-wider rounded transition-colors"
-        >
-          Contact Me
-        </a>
-        
-        <!-- User Icon using Ava Valdes -->
-        <div class="w-8 h-8 rounded-full overflow-hidden border border-zinc-800 bg-zinc-900 flex items-center justify-center shrink-0">
-          <NuxtImg 
-            src="/ava-valdes.png" 
-            alt="Valdes" 
+      <!-- Brand Identity -->
+      <NuxtLink to="/" class="flex items-center gap-3 group">
+        <div class="w-8 h-8 rounded-full overflow-hidden border border-slate-200 bg-slate-100 shrink-0 group-hover:border-blue-500 transition-colors">
+          <NuxtImg
+            src="/ava-valdes.png"
+            alt="Valdes"
             format="webp"
             width="32"
             height="32"
-            class="w-full h-full object-cover" 
+            class="w-full h-full object-cover"
           />
         </div>
+        <div class="flex items-center gap-2">
+          <span class="font-display font-semibold text-base sm:text-lg tracking-tight text-slate-900 group-hover:text-blue-600 transition-colors">
+            Valdes
+          </span>
+          <span class="hidden sm:inline-block w-1 h-1 rounded-full bg-slate-300"></span>
+          <span class="hidden sm:inline text-xs text-slate-400 font-normal">
+            Rayival Dede Saputra
+          </span>
+        </div>
+      </NuxtLink>
 
-        <!-- Hamburger Menu Button (Mobile Only) -->
-        <button 
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex items-center gap-1 p-1 bg-slate-100/80 border border-slate-200/70 rounded-full">
+        <NuxtLink
+          v-for="item in navItems"
+          :key="item.path"
+          :to="item.path"
+          class="px-4 py-1.5 text-xs font-medium rounded-full transition-all"
+          :class="
+            isActiveRoute(item.routeMatch)
+              ? 'bg-white text-slate-900 shadow-sm'
+              : 'text-slate-600 hover:text-slate-900'
+          "
+        >
+          {{ item.name }}
+        </NuxtLink>
+      </nav>
+
+      <!-- Right CTA & Mobile Toggle -->
+      <div class="flex items-center gap-2.5">
+        <NuxtLink
+          to="/#contact"
+          class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-slate-900 hover:bg-blue-600 text-white text-xs font-medium transition-colors shadow-sm"
+        >
+          <span>Let's Talk</span>
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M7 17L17 7M7 7h10v10" />
+          </svg>
+        </NuxtLink>
+
+        <!-- Mobile Hamburger -->
+        <button
           @click="isMobileMenuOpen = !isMobileMenuOpen"
-          class="md:hidden w-8 h-8 flex items-center justify-center rounded border border-zinc-800 text-zinc-400 hover:text-zinc-100 hover:bg-zinc-900 transition-colors"
+          class="md:hidden w-9 h-9 flex items-center justify-center rounded-full border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition-colors"
           aria-label="Toggle Menu"
         >
-          <svg v-if="!isMobileMenuOpen" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          <svg v-if="!isMobileMenuOpen" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 6h16M4 12h16M4 18h16" />
           </svg>
-          <svg v-else xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          <svg v-else class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 6L6 18M6 6l12 12" />
           </svg>
         </button>
       </div>
@@ -75,37 +80,76 @@
     </div>
 
     <!-- Mobile Navigation Dropdown -->
-    <div v-if="isMobileMenuOpen" class="md:hidden border-b border-zinc-800 bg-zinc-950/95 backdrop-blur-xl">
-      <nav class="flex flex-col px-6 py-4 space-y-3">
-        <a 
-          v-for="item in navItems" 
-          :key="item.path"
-          :href="item.path"
-          @click="isMobileMenuOpen = false"
-          class="font-mono text-sm text-zinc-400 hover:text-zinc-100 py-2 border-b border-zinc-900/50 transition-colors"
-        >
-          > {{ item.name }}
-        </a>
-      </nav>
-    </div>
+    <Transition name="slide-down">
+      <div
+        v-if="isMobileMenuOpen"
+        class="md:hidden border-b border-slate-200 bg-white/95 backdrop-blur-xl px-5 py-4 shadow-lg"
+      >
+        <nav class="flex flex-col space-y-1">
+          <NuxtLink
+            v-for="item in navItems"
+            :key="item.path"
+            :to="item.path"
+            @click="isMobileMenuOpen = false"
+            class="px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:text-blue-600 hover:bg-slate-50 transition-colors flex items-center justify-between"
+          >
+            <span>{{ item.name }}</span>
+            <svg class="w-4 h-4 text-slate-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14M12 5l7 7-7 7" />
+            </svg>
+          </NuxtLink>
+        </nav>
+      </div>
+    </Transition>
   </header>
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { ref, onMounted, onUnmounted } from 'vue'
+import { useRoute } from 'vue-router'
 
+const route = useRoute()
 const isMobileMenuOpen = ref(false)
+const isScrolled = ref(false)
 
 const navItems = [
-  { name: 'About', path: '#about' },
-  { name: 'Projects', path: '#projects' },
-  { name: 'Content', path: '#content' }, 
-  { name: 'Certifications', path: '#certifications' },
-  { name: 'Contact', path: '#contact' }
+  { name: 'About', path: '/#about', routeMatch: null },
+  { name: 'Projects', path: '/#projects', routeMatch: '/projects' },
+  { name: 'Content', path: '/#content', routeMatch: '/content' },
+  { name: 'Certifications', path: '/#certifications', routeMatch: '/certifications' },
+  { name: 'Contact', path: '/#contact', routeMatch: null },
 ]
+
+const isActiveRoute = (matchPath) => {
+  if (!matchPath) return false
+  return route.path === matchPath
+}
+
+const handleScroll = () => {
+  isScrolled.value = window.scrollY > 16
+}
+
+onMounted(() => {
+  window.addEventListener('scroll', handleScroll)
+})
+
+onUnmounted(() => {
+  window.removeEventListener('scroll', handleScroll)
+})
 </script>
 
 <style scoped>
-.font-display { font-family: 'Geist', sans-serif; }
-.font-mono    { font-family: 'JetBrains Mono', monospace; }
+.font-display {
+  font-family: 'Geist', sans-serif;
+}
+
+.slide-down-enter-active,
+.slide-down-leave-active {
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.slide-down-enter-from,
+.slide-down-leave-to {
+  opacity: 0;
+  transform: translateY(-6px);
+}
 </style>
